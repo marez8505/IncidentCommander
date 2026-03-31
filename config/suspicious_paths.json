@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "description": "Filesystem paths commonly abused by malware and threat actors on Windows systems",
+    "version": "1.0",
+    "last_updated": "2026-01-01",
+    "references": [
+      "MITRE ATT&CK T1036 (Masquerading)",
+      "MITRE ATT&CK T1074 (Data Staged)",
+      "MITRE ATT&CK T1059 (Command and Scripting Interpreter)",
+      "Malware Archaeology Windows Logging Cheat Sheet"
+    ]
+  },
+  "execution_from_suspicious_paths": {
+    "description": "Binaries executing from these locations are highly suspicious and warrant immediate investigation",
+    "high_risk": [
+      "%TEMP%",
+      "%TMP%",
+      "%APPDATA%\\Local\\Temp",
+      "%APPDATA%\\Roaming",
+      "%PUBLIC%",
+      "C:\\Users\\Public",
+      "C:\\ProgramData",
+      "%USERPROFILE%\\Downloads",
+      "%USERPROFILE%\\AppData\\Local\\Microsoft\\Windows\\INetCache",
+      "%USERPROFILE%\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files",
+      "C:\\Windows\\Temp",
+      "C:\\Recycle",
+      "C:\\$Recycle.Bin",
+      "C:\\Intel",
+      "C:\\PerfLogs"
+    ],
+    "medium_risk": [
+      "%USERPROFILE%\\Desktop",
+      "%USERPROFILE%\\Documents",
+      "%USERPROFILE%\\Music",
+      "%USERPROFILE%\\Pictures",
+      "%USERPROFILE%\\Videos",
+      "C:\\Users\\Default",
+      "C:\\Windows\\System32\\Tasks",
+      "C:\\Windows\\SysWOW64\\Tasks"
+    ]
+  },
+  "masquerading_locations": {
+    "description": "Paths used by malware to masquerade as legitimate Windows components",
+    "paths": [
+      "C:\\Windows\\System32\\",
+      "C:\\Windows\\SysWOW64\\",
+      "C:\\Windows\\",
+      "C:\\Windows\\System32\\drivers\\",
+      "C:\\Windows\\System32\\wbem\\",
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+    ],
+    "note": "Legitimate Windows executables live here, but malware drops fake copies with similar names (svchost32.exe, lsas.exe, etc.)"
+  },
+  "known_malware_drop_locations": {
+    "description": "Common malware staging and dropper paths identified in threat intelligence",
+    "paths": [
+      "C:\\Windows\\Temp\\csrss.exe",
+      "C:\\Windows\\Temp\\svchost.exe",
+      "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp",
+      "C:\\Users\\All Users\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp",
+      "C:\\Windows\\System32\\drivers\\etc\\",
+      "C:\\Windows\\debug\\",
+      "C:\\Windows\\tracing\\",
+      "C:\\Intel\\Logs",
+      "C:\\PerfLogs\\Admin"
+    ]
+  },
+  "script_drop_locations": {
+    "description": "Locations where malicious scripts (PS1, VBS, JS, BAT) are commonly dropped",
+    "extensions": [".ps1", ".psm1", ".psd1", ".bat", ".cmd", ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh", ".hta"],
+    "alert_locations": [
+      "%TEMP%",
+      "C:\\Windows\\Temp",
+      "%PUBLIC%",
+      "C:\\ProgramData",
+      "%APPDATA%"
+    ]
+  },
+  "data_staging_indicators": {
+    "description": "Locations and file patterns used for staging data prior to exfiltration",
+    "staging_paths": [
+      "C:\\Users\\Public\\Documents",
+      "C:\\Users\\Public\\Music",
+      "C:\\ProgramData\\Temp",
+      "C:\\Windows\\Temp",
+      "C:\\Temp"
+    ],
+    "archive_extensions": [".zip", ".rar", ".7z", ".gz", ".tar", ".cab"],
+    "size_threshold_mb": 100,
+    "note": "Large archives in staging locations may indicate data collection for exfiltration (MITRE T1074)"
+  },
+  "lolbas_paths": {
+    "description": "Living Off the Land Binaries - legitimate Windows tools commonly abused by attackers",
+    "binaries": [
+      { "name": "certutil.exe", "path": "C:\\Windows\\System32\\certutil.exe", "mitre": "T1140", "note": "Used for file download, base64 decode, and obfuscation" },
+      { "name": "bitsadmin.exe", "path": "C:\\Windows\\System32\\bitsadmin.exe", "mitre": "T1197", "note": "BITS job abuse for persistence and download" },
+      { "name": "mshta.exe", "path": "C:\\Windows\\System32\\mshta.exe", "mitre": "T1218.005", "note": "HTA file execution, used for script execution bypass" },
+      { "name": "regsvr32.exe", "path": "C:\\Windows\\System32\\regsvr32.exe", "mitre": "T1218.010", "note": "Squiblydoo - COM scriptlet execution" },
+      { "name": "rundll32.exe", "path": "C:\\Windows\\System32\\rundll32.exe", "mitre": "T1218.011", "note": "DLL execution for payload delivery" },
+      { "name": "wscript.exe", "path": "C:\\Windows\\System32\\wscript.exe", "mitre": "T1059.005", "note": "VBScript execution" },
+      { "name": "cscript.exe", "path": "C:\\Windows\\System32\\cscript.exe", "mitre": "T1059.005", "note": "VBScript/JScript console execution" },
+      { "name": "wmic.exe", "path": "C:\\Windows\\System32\\wbem\\wmic.exe", "mitre": "T1047", "note": "WMI abuse for execution and lateral movement" },
+      { "name": "powershell.exe", "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "mitre": "T1059.001", "note": "PowerShell abuse - check for encoded commands" },
+      { "name": "pwsh.exe", "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "mitre": "T1059.001", "note": "PowerShell 7 - may be used to bypass AMSI/CLM" },
+      { "name": "cmd.exe", "path": "C:\\Windows\\System32\\cmd.exe", "mitre": "T1059.003", "note": "Command prompt - check parent process" },
+      { "name": "msiexec.exe", "path": "C:\\Windows\\System32\\msiexec.exe", "mitre": "T1218.007", "note": "MSI package execution for payload delivery" },
+      { "name": "installutil.exe", "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe", "mitre": "T1218.004", "note": ".NET assembly execution bypass" },
+      { "name": "regasm.exe", "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\RegAsm.exe", "mitre": "T1218.009", "note": ".NET assembly COM registration execution bypass" },
+      { "name": "odbcconf.exe", "path": "C:\\Windows\\System32\\odbcconf.exe", "mitre": "T1218.008", "note": "DLL execution through ODBC configuration" }
+    ]
+  }
+}

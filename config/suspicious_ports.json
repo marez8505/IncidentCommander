@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "description": "Known malicious, C2, and suspicious ports for IncidentCommander network triage",
+    "version": "1.0",
+    "last_updated": "2026-01-01",
+    "sources": [
+      "SANS Internet Storm Center",
+      "MITRE ATT&CK T1571 (Non-Standard Port)",
+      "Common malware family research"
+    ]
+  },
+  "high_risk": {
+    "description": "Ports commonly associated with known malware C2 frameworks and backdoors",
+    "ports": [
+      { "port": 1337, "protocol": "TCP", "note": "Common hacker/backdoor port, Metasploit default" },
+      { "port": 4444, "protocol": "TCP", "note": "Metasploit default reverse shell port" },
+      { "port": 4445, "protocol": "TCP", "note": "Metasploit alternate reverse shell" },
+      { "port": 5555, "protocol": "TCP", "note": "Android ADB and common RAT port" },
+      { "port": 6666, "protocol": "TCP", "note": "IRC-based malware C2" },
+      { "port": 6667, "protocol": "TCP", "note": "IRC C2 communications" },
+      { "port": 6668, "protocol": "TCP", "note": "IRC C2 communications" },
+      { "port": 6669, "protocol": "TCP", "note": "IRC C2 communications" },
+      { "port": 7777, "protocol": "TCP", "note": "Common RAT and backdoor port" },
+      { "port": 8888, "protocol": "TCP", "note": "Common proxy and C2 port" },
+      { "port": 9001, "protocol": "TCP", "note": "Tor ORPort default" },
+      { "port": 9030, "protocol": "TCP", "note": "Tor directory port" },
+      { "port": 9050, "protocol": "TCP", "note": "Tor SOCKS proxy port" },
+      { "port": 9051, "protocol": "TCP", "note": "Tor control port" },
+      { "port": 31337, "protocol": "TCP", "note": "Back Orifice / Elite hacker port" },
+      { "port": 1234, "protocol": "TCP", "note": "Common test/backdoor port" },
+      { "port": 12345, "protocol": "TCP", "note": "NetBus RAT" },
+      { "port": 12346, "protocol": "TCP", "note": "NetBus RAT" },
+      { "port": 20034, "protocol": "TCP", "note": "NetBus Pro" },
+      { "port": 27374, "protocol": "TCP", "note": "Sub7 / SubSeven RAT" },
+      { "port": 65535, "protocol": "TCP", "note": "Common backdoor high port" }
+    ]
+  },
+  "medium_risk": {
+    "description": "Ports that may be legitimate but warrant investigation in context",
+    "ports": [
+      { "port": 23, "protocol": "TCP", "note": "Telnet - cleartext, rarely legitimate" },
+      { "port": 512, "protocol": "TCP", "note": "rexec - Unix remote execution" },
+      { "port": 513, "protocol": "TCP", "note": "rlogin - Unix remote login" },
+      { "port": 514, "protocol": "TCP", "note": "rsh/syslog - remote shell" },
+      { "port": 1080, "protocol": "TCP", "note": "SOCKS proxy - may indicate proxy pivoting" },
+      { "port": 3389, "protocol": "TCP", "note": "RDP - verify if RDP is authorized" },
+      { "port": 4899, "protocol": "TCP", "note": "Radmin remote admin" },
+      { "port": 5900, "protocol": "TCP", "note": "VNC - remote desktop access" },
+      { "port": 5901, "protocol": "TCP", "note": "VNC alternate display" },
+      { "port": 5938, "protocol": "TCP", "note": "TeamViewer" },
+      { "port": 6000, "protocol": "TCP", "note": "X11 - remote display" },
+      { "port": 6001, "protocol": "TCP", "note": "X11 alternate display" },
+      { "port": 8080, "protocol": "TCP", "note": "HTTP alternate - verify if legitimate" },
+      { "port": 8443, "protocol": "TCP", "note": "HTTPS alternate - verify if legitimate" },
+      { "port": 10000, "protocol": "TCP", "note": "Webmin / common RAT port" },
+      { "port": 3306, "protocol": "TCP", "note": "MySQL - should not be externally accessible" },
+      { "port": 1433, "protocol": "TCP", "note": "MSSQL - should not be externally accessible" }
+    ]
+  },
+  "c2_frameworks": {
+    "description": "Default ports used by popular C2 frameworks",
+    "frameworks": [
+      { "name": "Cobalt Strike", "ports": [50050, 443, 80, 8080, 8443], "note": "Cobalt Strike team server and beacon default ports" },
+      { "name": "Metasploit", "ports": [4444, 4445, 4446, 55553], "note": "Metasploit handler default ports" },
+      { "name": "Empire/Starkiller", "ports": [1337, 443, 80], "note": "PowerShell Empire C2 ports" },
+      { "name": "Covenant", "ports": [7443, 80, 443], "note": "Covenant C2 framework" },
+      { "name": "Sliver", "ports": [8888, 443, 80, 31337], "note": "Sliver C2 framework" },
+      { "name": "Havoc", "ports": [40056, 443, 80], "note": "Havoc C2 framework" },
+      { "name": "Brute Ratel", "ports": [443, 80, 8443], "note": "Brute Ratel C2 framework" }
+    ]
+  }
+}

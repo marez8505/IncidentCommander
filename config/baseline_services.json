@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "description": "Baseline of known-good Windows services for comparison during incident response triage",
+    "version": "1.0",
+    "last_updated": "2026-01-01",
+    "os_versions": ["Windows 10", "Windows 11", "Windows Server 2016", "Windows Server 2019", "Windows Server 2022"],
+    "note": "Services NOT in this list that are running should be investigated, especially if recently created"
+  },
+  "core_system_services": {
+    "description": "Critical Windows OS services - always present on a healthy system",
+    "services": [
+      { "name": "wininit", "display": "Windows Start-Up Application", "binary": "wininit.exe", "expected_path": "C:\\Windows\\System32\\wininit.exe" },
+      { "name": "lsass", "display": "Local Security Authority Process", "binary": "lsass.exe", "expected_path": "C:\\Windows\\System32\\lsass.exe", "note": "High-value target - verify path and parent" },
+      { "name": "services", "display": "Services Control Manager", "binary": "services.exe", "expected_path": "C:\\Windows\\System32\\services.exe" },
+      { "name": "svchost", "display": "Service Host", "binary": "svchost.exe", "expected_path": "C:\\Windows\\System32\\svchost.exe", "note": "Multiple instances expected - verify all paths" },
+      { "name": "smss", "display": "Session Manager Subsystem", "binary": "smss.exe", "expected_path": "C:\\Windows\\System32\\smss.exe" },
+      { "name": "csrss", "display": "Client Server Runtime Process", "binary": "csrss.exe", "expected_path": "C:\\Windows\\System32\\csrss.exe", "note": "Should have two instances (session 0 and 1)" },
+      { "name": "winlogon", "display": "Windows Logon Application", "binary": "winlogon.exe", "expected_path": "C:\\Windows\\System32\\winlogon.exe" },
+      { "name": "explorer", "display": "Windows Explorer", "binary": "explorer.exe", "expected_path": "C:\\Windows\\explorer.exe" },
+      { "name": "spoolsv", "display": "Print Spooler", "binary": "spoolsv.exe", "expected_path": "C:\\Windows\\System32\\spoolsv.exe" },
+      { "name": "taskhost", "display": "Task Host Window", "binary": "taskhost.exe", "expected_path": "C:\\Windows\\System32\\taskhost.exe" },
+      { "name": "taskhostw", "display": "Task Host", "binary": "taskhostw.exe", "expected_path": "C:\\Windows\\System32\\taskhostw.exe" }
+    ]
+  },
+  "known_good_services": {
+    "description": "Standard Windows services found on clean systems",
+    "services": [
+      "AeLookupSvc", "ALG", "AppIDSvc", "Appinfo", "AppMgmt", "AppReadiness",
+      "AppXSvc", "AudioEndpointBuilder", "AudioSrv", "AxInstSV",
+      "BITS", "BrokerInfrastructure", "Browser",
+      "CDPSvc", "CDPUserSvc", "CertPropSvc", "ClipSVC", "COMSysApp", "CoreMessagingRegistrar",
+      "CryptSvc", "DcomLaunch", "defragsvc", "DeviceAssociationService",
+      "DeviceInstall", "Dhcp", "DiagTrack", "DispBrokerDesktopSvc", "Dnscache",
+      "DoSvc", "dot3svc", "DPS", "DsmSvc", "DsSvc",
+      "EapHost", "EFS",
+      "Fax", "fdPHost", "FDResPub", "FontCache",
+      "gpsvc", "hidserv",
+      "HvHost", "icssvc", "IKEEXT", "iphlpsvc",
+      "KeyIso", "KtmRm",
+      "LanmanServer", "LanmanWorkstation", "lfsvc", "LicenseManager",
+      "LmHosts", "lltdsvc", "LPDSVC", "LSM",
+      "MapsBroker", "mpssvc", "MSDTC", "MSiSCSI", "msiserver",
+      "napagent", "NcaSvc", "NcbService", "NcdAutoSetup", "Netlogon", "Netman",
+      "netprofm", "NetSetupSvc", "NetTcpPortSharing", "NlaSvc", "nsi",
+      "OneSyncSvc", "PcaSvc", "PerfHost", "PhoneSvc", "pla",
+      "PlugPlay", "PolicyAgent", "Power", "PrintNotify", "ProfSvc",
+      "RasAuto", "RasMan", "RemoteAccess", "RemoteRegistry", "RmSvc", "RpcEptMapper",
+      "RpcLocator", "RpcSs",
+      "SamSs", "SCardSvr", "ScDeviceEnum", "Schedule", "SCPolicySvc", "SDRSVC",
+      "seclogon", "SEMgrSvc", "SENS", "Sense", "SensorDataService", "SensorService",
+      "SensrSvc", "SessionEnv", "SharedAccess", "ShellHWDetection",
+      "shpamsvc", "SNMPTRAP", "Spooler", "sppsvc", "SSDPSRV",
+      "StateRepository", "stisvc", "StorSvc", "svsvc", "swprv",
+      "SysMain", "SystemEventsBroker",
+      "TabletInputService", "tapisrv", "TermService", "Themes",
+      "TimeBrokerSvc", "TokenBroker",
+      "TrkWks", "TrustedInstaller", "tzautoupdate",
+      "UALSVC", "UmRdpService", "UnistoreSvc", "upnphost", "UserDataSvc",
+      "UsoSvc", "VaultSvc", "vds", "VSS",
+      "W32Time", "WarpJITSvc", "wbengine", "WbioSrvc", "Wcmsvc",
+      "WdNisSvc", "WdNisDrv", "WebClient", "Wecsvc", "WEPHOSTSVC",
+      "wercplsupport", "WerSvc", "WiaRpc", "WinDefend", "WinHttpAutoProxySvc",
+      "Winmgmt", "WinRM", "wisvc", "wlidsvc", "wlpasvc",
+      "WManSvc", "wmiApSrv", "WMPNetworkSvc", "workfolderssvc", "WpcMonSvc",
+      "WPDBusEnum", "WpnService", "WpnUserService", "wscsvc", "WSearch",
+      "wuauserv", "wudfsvc", "WwanSvc",
+      "XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc"
+    ]
+  },
+  "suspicious_service_indicators": {
+    "description": "Characteristics that may indicate a malicious or rogue service",
+    "indicators": [
+      "Service binary path contains %TEMP%",
+      "Service binary path contains %APPDATA%",
+      "Service binary path in C:\\Users\\Public",
+      "Service binary is a script (.ps1, .bat, .cmd, .vbs)",
+      "Service name contains random characters (e.g., svchost32, lsass1)",
+      "Service has no description",
+      "Service binary is not signed",
+      "Service created recently (within investigation timeframe)",
+      "Service runs as SYSTEM but binary is in user-writable path",
+      "Service binary does not exist on disk (loaded from memory or deleted)"
+    ]
+  }
+}
