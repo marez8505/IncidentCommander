@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Collects comprehensive system information and configuration for incident response triage.
@@ -241,7 +241,7 @@ function Get-SystemInfo {
                 )
             if ($items) { $installedSoftware += $items }
         } catch {
-            Write-Verbose "[SystemInfo] Could not read uninstall key at $path: $_"
+            Write-Verbose "[SystemInfo] Could not read uninstall key at ${path}: $_"
         }
     }
 
