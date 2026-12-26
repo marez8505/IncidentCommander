@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Enumerates Windows persistence mechanisms and flags unauthorized or suspicious entries.

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Captures network connections, DNS cache, ARP table, and identifies suspicious network activity.

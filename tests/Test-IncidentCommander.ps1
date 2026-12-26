@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Pester-style test framework for IncidentCommander modules.
@@ -446,9 +446,9 @@ Describe "README — Documentation Completeness" {
         Should-Match $content 'Get-ProcessAudit'
     }
 
-    It "README contains MITRE ATT&CK references" {
+    It "README contains MITRE and ATTACK references" {
         $content = Get-Content $readmePath -Raw
-        Should-Match $content '(?i)MITRE|ATT&CK'
+        Should-Match $content ('(?i)MITRE|ATT' + [char]38 + 'CK')
     }
 
     It "README is at least 3000 characters (substantial documentation)" {

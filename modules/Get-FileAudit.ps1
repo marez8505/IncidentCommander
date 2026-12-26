@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Scans the filesystem for recently modified files, suspicious executables, and malware indicators.

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     IncidentCommander - Windows Incident Response and Forensic Triage Toolkit
@@ -435,7 +435,7 @@ foreach ($moduleName in $modulesToRun) {
     $currentModule++
     $pct = [int](($currentModule / $totalModules) * 100)
     Write-Progress -Activity "IncidentCommander" `
-                   -Status "Running module $currentModule of $totalModules: $moduleName" `
+                   -Status "Running module $currentModule of ${totalModules}: $moduleName" `
                    -PercentComplete $pct
 
     $result = Invoke-Module `
